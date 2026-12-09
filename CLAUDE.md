@@ -14,7 +14,7 @@ An MCP (Model Context Protocol) server, written in TypeScript, that connects to 
 
 - `src/index.ts`: entry point
 - `src/github.ts`: GitHub client
-- `src/tools.ts`: MCP tool definitions
+- `src/tools/`: one file per MCP tool, registered in `src/tools/index.ts`
 - `build/`: compiled output (gitignored)
 
 ## Commands

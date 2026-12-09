@@ -1,21 +1,8 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { octokit } from "./github.js";
+import { octokit } from "../github.js";
 
-export function registerTools(server: McpServer) {
-  server.registerTool(
-    "ping",
-    {
-      description: "Check that the server is running. Returns 'pong'.",
-      inputSchema: {},
-    },
-    async () => {
-      console.error("[tool:ping] called");
-      return { content: [{ type: "text", text: "pong" }] };
-    },
-  );
-  console.error("[tools] registered: ping");
-
+export function registerListPullRequests(server: McpServer) {
   server.registerTool(
     "list_pull_requests",
     {
