@@ -60,13 +60,13 @@ npm i @modelcontextprotocol/sdk zod @octokit/rest
 With these settings, relative imports in your own code need the `.js` extension even though the files are `.ts`. It looks odd, but it is how Node ESM works:
 
 ```ts
-import { registerTools } from "./tools.js";
+import { registerTools } from "./tools/index.js";
 ```
 
 ### 6. Set up the file structure
 - `src/index.ts`: creates the server and starts it.
 - `src/github.ts`: creates the Octokit client from the token.
-- `src/tools.ts`: registers the tools. As it grows, split it into `src/tools/` with one file per tool.
+- `src/tools/`: one file per tool, registered together in `src/tools/index.ts`
 
 ### 7. Write the hello server
 Build a server with a name and version and one trivial tool, `ping`, that returns "pong". Then connect it to the stdio transport.
@@ -103,6 +103,7 @@ In the web UI, connect, list tools and call `ping`. If you see "pong", the whole
 |------|-------------|--------|
 | `ping` | Returns "pong". Checks the server is running. | none |
 | `list_pull_requests` | Lists pull requests for a repository. | `owner`, `repo`, `state` (`open`, `closed`, `all`) |
+| `get_pull_request` | Gets one pull request with its description and changed files. | `owner`, `repo`, `pull_number` |
 
 ## Scripts
 
