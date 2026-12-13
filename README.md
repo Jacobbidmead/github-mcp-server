@@ -104,6 +104,7 @@ In the web UI, connect, list tools and call `ping`. If you see "pong", the whole
 | `ping` | Returns "pong". Checks the server is running. | none |
 | `list_pull_requests` | Lists pull requests for a repository. | `owner`, `repo`, `state` (`open`, `closed`, `all`) |
 | `get_pull_request` | Gets one pull request with its description and changed files. | `owner`, `repo`, `pull_number` |
+| `get_pull_request_diff` | Gets the unified diff for a pull request (truncated at 100,000 characters). | `owner`, `repo`, `pull_number` |
 
 ## Scripts
 
