@@ -22,7 +22,7 @@ export function registerGetPullRequest(server: McpServer) {
         const { data: pr } = await octokit.rest.pulls.get({ owner, repo, pull_number });
 
         console.error(`[tool:get_pull_request] requesting GET /repos/${owner}/${repo}/pulls/${pull_number}/files`);
-        const { data: files } = await octokit.rest.pulls.listFiles({
+        const files = await octokit.paginate(octokit.rest.pulls.listFiles, {
           owner,
           repo,
           pull_number,
