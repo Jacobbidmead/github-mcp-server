@@ -48,5 +48,5 @@ An MCP (Model Context Protocol) server, written in TypeScript, that connects to 
   - `## Context`: the reason for the changes.
   - `## Trade-offs / future concerns`: known limitations, alternatives rejected, follow-ups. Write "None" if there are none.
   - `## Test plan & usage`: a checklist of how to verify the change, starting with `npm run typecheck`, plus how to use the feature (commands, example tool calls).
-- End the body with the Claude Code attribution line.
+- Do not add attribution lines to the body (e.g. "Generated with Claude Code").
 - Only changes committed and pushed on the branch are in the PR. Mention any uncommitted changes to the user.
