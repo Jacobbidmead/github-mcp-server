@@ -37,3 +37,16 @@ An MCP (Model Context Protocol) server, written in TypeScript, that connects to 
 ## Git
 
 - Do not commit or push unless explicitly asked.
+
+## Pull requests
+
+- Open PRs with the `create_pull_request` tool against `main`. Show the full draft (title, body, head, base, draft status) and wait for approval before calling it.
+- Title: short, imperative, no trailing period (e.g. `Add create_pull_request tool`).
+- Body, in this order:
+  - `## Description`: a short summary of the PR, one or two sentences.
+  - `## What changed`: bullet points describing the code changes (files, tools, behaviour).
+  - `## Context`: the reason for the changes.
+  - `## Trade-offs / future concerns`: known limitations, alternatives rejected, follow-ups. Write "None" if there are none.
+  - `## Test plan & usage`: a checklist of how to verify the change, starting with `npm run typecheck`, plus how to use the feature (commands, example tool calls).
+- End the body with the Claude Code attribution line.
+- Only changes committed and pushed on the branch are in the PR. Mention any uncommitted changes to the user.
