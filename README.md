@@ -1,6 +1,6 @@
 # github-mcp-server
 
-An MCP (Model Context Protocol) server, written in TypeScript, that connects Claude to GitHub. It exposes GitHub operations as tools, so you can ask about pull requests and more in chat.
+An MCP (Model Context Protocol) server, written in TypeScript, that connects Claude to GitHub. It exposes GitHub operations as tools, so you can read and create pull requests, and more, in chat.
 
 ## How it works
 
@@ -23,7 +23,7 @@ npx tsc --init
 ```
 
 ### 3. Get keys and add them to `.env`
-Create a GitHub fine-grained personal access token (Settings, Developer settings, Personal access tokens, Fine-grained tokens). Give it only the permissions the tools need, for example Pull requests: Read.
+Create a GitHub fine-grained personal access token (Settings, Developer settings, Personal access tokens, Fine-grained tokens). Give it only the permissions the tools need, for example Pull requests: Read for the read tools, and Pull requests: Read and write for `create_pull_request`.
 
 ```
 GITHUB_TOKEN=github_pat_xxxxxxxx
@@ -105,6 +105,28 @@ In the web UI, connect, list tools and call `ping`. If you see "pong", the whole
 | `list_pull_requests` | Lists pull requests for a repository. | `owner`, `repo`, `state` (`open`, `closed`, `all`) |
 | `get_pull_request` | Gets one pull request with its description and changed files. | `owner`, `repo`, `pull_number` |
 | `get_pull_request_diff` | Gets the unified diff for a pull request (truncated at 100,000 characters). | `owner`, `repo`, `pull_number` |
+| `create_pull_request` | Creates a pull request. Writes to the repository, so it requires the user's approval of the draft first. | `owner`, `repo`, `title`, `head`, `base`, `body` (optional), `draft` (optional), `user_approved` (must be `true`) |
+
+### Creating pull requests
+
+`create_pull_request` is the only tool that writes to GitHub. To keep it from firing unreviewed, the model must show the full draft (title, body, head, base, draft status) in chat and wait for approval. `user_approved` is a required literal `true`, so a call without it fails input validation. On success it returns the new PR number and URL.
+
+Example call:
+
+```json
+{
+  "owner": "octocat",
+  "repo": "hello-world",
+  "title": "Add greeting",
+  "body": "## Description\nAdds a greeting.",
+  "head": "feature/greeting",
+  "base": "main",
+  "draft": false,
+  "user_approved": true
+}
+```
+
+Only changes committed and pushed to `head` are included in the PR.
 
 ## Scripts
 
